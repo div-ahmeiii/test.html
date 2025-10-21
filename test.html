@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Intermediate HTML & Web Dev — 44 MCQ Test</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --muted: #9aa4b2;
+            --accent: #7dd3fc
+        }
+
+        body {
+            font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial;
+            background: linear-gradient(180deg, #071024 0%, #071a2a 100%);
+            color: #e6eef6;
+            margin: 0;
+            padding: 24px
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px
+        }
+
+        h1 {
+            font-size: 20px;
+            margin: 0
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+        }
+
+        .question {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.02)
+        }
+
+        .q-title {
+            font-weight: 600
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px
+        }
+
+        label {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            cursor: pointer
+        }
+
+        input[type=radio] {
+            margin-top: 4px
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            margin: 14px 0;
+            flex-wrap: wrap
+        }
+
+        button {
+            background: var(--accent);
+            border: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: #012;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .small {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--muted);
+            padding: 8px 10px
+        }
+
+        #result {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #04202e, #041726);
+        }
+
+        .explain {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 8px
+        }
+
+        footer {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .score {
+            font-weight: 700;
+            color: #9be7b6
+        }
+
+        @media (max-width:640px) {
+            body {
+                padding: 12px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Intermediate HTML & Web Dev — 44 MCQs</h1>
+                <div class="meta">Interactive test • Automatic scoring • Explanations included</div>
+            </div>
+            <div class="meta">44 questions</div>
+        </header>
+
+        <div class="card" id="quiz"></div>
+
+        <div class="controls">
+            <button id="submit">Submit & Score</button>
+            <button class="small" id="showAnswers">Show Correct Answers</button>
+            <button class="small" id="reset">Reset</button>
+            <button class="small" id="print">Print</button>
+        </div>
+
+        <div id="result" hidden></div>
+
+        <footer>Tip: You can change answers before submitting. After submit you can review explanations under each
+            question.</footer>
+    </div>
+
+    <script>
+        const questions = [
+            { q: 'Which HTML element is used to define the most important heading on a page?', choices: ['&lt;head&gt;', '&lt;h1&gt;', '&lt;title&gt;', '&lt;header&gt;'], correct: 1, explain: '&lt;h1&gt; denotes top-level heading in the document flow.' },
+            { q: 'What is the purpose of the &lt;meta name="viewport"&gt; tag?', choices: ['Provide SEO keywords', 'Control how a page is displayed on mobile', 'Define favicon', 'Preload fonts'], correct: 1, explain: 'The viewport meta controls scaling and width on mobile devices.' },
+            { q: 'Which attribute is used to specify alternate text for an image?', choices: ['title', 'alt', 'caption', 'description'], correct: 1, explain: 'The alt attribute provides alternative text for accessibility and when image fails.' },
+            { q: 'Which semantic element represents a self-contained composition that could be distributed independently?', choices: ['&lt;section&gt;', '&lt;article&gt;', '&lt;div&gt;', '&lt;nav&gt;'], correct: 1, explain: '&lt;article&gt; is used for independent, self-contained content.' },
+            { q: 'What does ARIA stand for and why is it used?', choices: ['Accessible Rich Internet Applications — for accessibility', 'Advanced Rendering in APIs — for graphics', 'Applied RIA — for CSS', 'Automatic Runtime Interface — for JS'], correct: 0, explain: 'ARIA provides attributes to improve accessibility for dynamic content.' },
+            { q: 'Which HTML element should be used for marking up a navigation block?', choices: ['&lt;nav&gt;', '&lt;ul&gt;', '&lt;menu&gt;', '&lt;aside&gt;'], correct: 0, explain: '&lt;nav&gt; semantically indicates navigation links.' },
+            { q: 'Which attribute on &lt;a&gt; opens a link in a new browser tab?', choices: ['target="_blank"', 'rel="noopener"', 'href="#"', 'download'], correct: 0, explain: 'target="_blank" opens link in a new tab; pair with rel="noopener" for security.' },
+            { q: 'Which element is suitable for writing a site-wide header?', choices: ['&lt;head&gt;', '&lt;header&gt;', '&lt;top&gt;', '&lt;branding&gt;'], correct: 1, explain: '&lt;header&gt; is for introductory content or site headers.' },
+            { q: 'Which input type provides a UI for selecting a date in supporting browsers?', choices: ['type="date"', 'type="datetime"', 'type="calendar"', 'type="time"'], correct: 0, explain: 'type="date" renders browser date picker where supported.' },
+            { q: 'What is the correct way to include an external CSS file?', choices: ['&lt;style src="style.css"&gt;', '&lt;link rel="stylesheet" href="style.css"&gt;', '&lt;css href="style.css"&gt;&lt;/css&gt;', '@import "style.css" in HTML'], correct: 1, explain: 'Use &lt;link rel="stylesheet" href="..."&gt; in the head.' },
+            { q: 'Which HTML element is used to embed a video with native controls?', choices: ['&lt;media&gt;', '&lt;embed&gt;', '&lt;video&gt;', '&lt;iframe&gt;'], correct: 2, explain: '&lt;video controls&gt; provides native playback controls.' },
+            { q: 'Which global attribute can be used on any HTML element to provide a tooltip?', choices: ['title', 'tooltip', 'aria-label', 'alt'], correct: 0, explain: 'title displays a native tooltip on hover; use aria-label for accessibility when needed.' },
+            { q: 'What is the effect of the "defer" attribute on a script tag?', choices: ['Block HTML parsing until script loads', 'Execute script after HTML parsing is complete', 'Execute immediately inline', 'Prevent script from executing'], correct: 1, explain: 'defer downloads script in parallel and executes after parsing.' },
+            { q: 'Which is the semantic element for footer content?', choices: ['&lt;footer&gt;', '&lt;foot&gt;', '&lt;section&gt;', '&lt;aside&gt;'], correct: 0, explain: '&lt;footer&gt; denotes footer for a section or page.' },
+            { q: 'How do you make a checkbox checked by default in HTML?', choices: ['checked', 'selected', 'default', 'value="true"'], correct: 0, explain: 'The checked boolean attribute marks it checked.' },
+            { q: 'Which attribute should be added to external links for security when using target="_blank"?', choices: ['rel="noopener"', 'async', 'referrerpolicy', 'integrity'], correct: 0, explain: 'rel="noopener" prevents the new page from accessing window.opener.' },
+            { q: 'Which of these is NOT a valid ARIA role?', choices: ['role="button"', 'role="navigation"', 'role="main"', 'role="divider"'], correct: 3, explain: '"divider" is not a standard ARIA role; use separator or proper semantics.' },
+            { q: 'What does the <picture> element allow you to do?', choices: ['Host multiple videos', 'Provide multiple image sources for responsive images', 'Lazy-load images automatically', 'Compress images'], correct: 1, explain: '<picture> provides alternative sources & art-direction for responsive images.' },
+            { q: 'Which attribute is used with <source> or <img> to specify different image sizes?', choices: ['srcset', 'sizes', 'media', 'Both srcset and sizes'], correct: 3, explain: 'Use srcset for candidate images and sizes to describe display sizes.' },
+            { q: 'What is the purpose of the lang attribute on the <html> element?', choices: ['Define the language for accessibility and search engines', 'Translate content automatically', 'Change font family', 'Provide synonyms'], correct: 0, explain: 'lang="en" helps assistive tech and search engines understand content language.' },
+            { q: 'Which input attribute allows multiple files to be selected?', choices: ['multiple', 'multi', 'files', 'accept'], correct: 0, explain: 'The multiple boolean attribute on input type="file" allows selecting multiple files.' },
+            { q: 'Which attribute helps browsers know the image’s natural aspect ratio before it loads (reducing layout shift)?', choices: ['loading', 'width and height attributes', 'data-aspect', 'priority'], correct: 1, explain: 'Setting width and height (or using CSS aspect-ratio) reserves space to reduce CLS.' },
+            { q: 'What is the recommended way to make an HTML form accessible?', choices: ['Add placeholder text for field labels', 'Use visible <label> elements associated with inputs', 'Rely solely on aria-labels', 'Hide labels visually but not for screen readers'], correct: 1, explain: 'Visible labels associated via for/id improve accessibility; placeholders are not substitutes.' },
+            { q: 'What does the "autocomplete" attribute on form inputs do?', choices: ['Prevents form submission', 'Suggests previously entered values', 'Encrypts input data', 'Validates automatically'], correct: 1, explain: 'autocomplete tells browsers which values to suggest from user-saved data.' },
+            { q: 'Which attribute instructs the browser to lazily load images?', choices: ['loading="lazy"', 'defer="true"', 'fetch="lazy"', 'async="img"'], correct: 0, explain: 'loading="lazy" defers loading until near viewport.' },
+            { q: 'How can you make an HTML element focusable for keyboard users?', choices: ['Add tabindex="0"', 'Wrap in a <focusable> tag', 'Use display:block', 'Add role="click"'], correct: 0, explain: 'tabindex="0" makes element focusable in tab order; negative removes from tab order.' },
+            { q: 'Which HTTP attribute should you add to <link rel="stylesheet"> to enable preloading of fonts/styles? (Hint: rel)', choices: ['rel="preload" as="style"', 'rel="prefetch"', 'rel="preconnect"', 'rel="dns-prefetch"'], correct: 0, explain: 'rel="preload" as="style" requests resource early; use carefully.' },
+            { q: 'What is the effect of the crossorigin attribute on <script> or <link>?', choices: ['Enable CORS requests for the resource', 'Encrypts resource', 'Prevents loading', 'Adds caching headers'], correct: 0, explain: 'crossorigin controls how browsers make cross-origin requests and credentials handling.' },
+            { q: 'Which of the following is true about the <canvas> element?', choices: ['It is semantic markup for charts', 'It provides a drawing surface manipulated via JavaScript', 'It auto-generates charts from data attributes', 'It cannot be styled with CSS'], correct: 1, explain: '<canvas> is a pixel drawing surface accessed by JS (Canvas API).' },
+            { q: 'Which HTML attribute should you use to hint that a link downloads a resource?', choices: ['download', 'rel="download"', 'type="file"', 'save="true"'], correct: 0, explain: 'The download attribute on <a> tells browser to save rather than navigate to resource.' },
+            { q: 'Where should you place critical CSS for fastest first paint?', choices: ['At the end of body', 'Inlined in the head', 'Loaded via deferred JS', 'In an external file with media="print"'], correct: 1, explain: 'Inlining critical CSS in the head reduces render-blocking round trips and speeds first paint.' },
+            { q: 'Which HTML feature allows progressive enhancement by detecting feature support?', choices: ['feature-detect meta', 'CSS hacks', 'Modernizr-style feature detection (via JS) / @supports in CSS', 'rel="detect"'], correct: 2, explain: 'Use JS libraries or CSS @supports to detect feature support and progressively enhance.' },
+            { q: 'What is the purpose of the <noscript> element?', choices: ['Hide content from screen readers', 'Provide fallback content for users with JavaScript disabled', 'Display a debug panel', 'Preload scripts'], correct: 1, explain: '<noscript> shows alternative content when JS is disabled.' },
+            { q: 'How do you associate a <label> with an <input> for better accessibility?', choices: ['Wrap input inside label OR use for="id" on label matching input id', 'Place label next to input visually', 'Use aria-label only', 'Use placeholder as label'], correct: 0, explain: 'Either wrap input in <label> or use label with for attribute matching input id.' },
+            { q: 'Which attribute provides hints for acceptable file types in input type="file"?', choices: ['accept', 'pattern', 'types', 'filetypes'], correct: 0, explain: 'accept="image/*,.pdf" suggests allowed file types but isn’t strict server-side validation.' },
+            { q: 'What role does the <link rel="preconnect"> tag play?', choices: ['Preconnect helps establish early connections (DNS/TCP/TLS)', 'Preloads images', 'Stores cache', 'Defers CSS'], correct: 0, explain: 'preconnect reduces connection setup time to external origins.' },
+            { q: 'What is semantic HTML?', choices: ['HTML with minimal CSS', 'Using elements that convey meaning (like <article>, <nav>)', 'Using only <div> and <span>', 'HTML that is compressed'], correct: 1, explain: 'Semantic HTML uses tags that describe content meaning for accessibility and SEO.' },
+            { q: 'Which of the following improves perceived performance by avoiding layout shift?', choices: ['Using CSS transitions everywhere', 'Specifying width/height on media or using aspect-ratio', 'Loading all scripts sync', 'Using many fonts'], correct: 1, explain: 'Reserving space for media prevents layout shifts as content loads (reduces CLS).' },
+            { q: 'Which HTTP header is most relevant to controlling caching policies for static assets?', choices: ['Content-Security-Policy', 'Cache-Control', 'X-Content-Type-Options', 'Referrer-Policy'], correct: 1, explain: 'Cache-Control tells browsers how long to cache resources.' },  
+            { q: 'What does the rel="noopener noreferrer" on external links help with?', choices: ['SEO improvements', 'Security & privacy by preventing window.opener access and not sending referrer', 'Faster loading', 'Styling links'], correct: 1, explain: 'It stops the opened page from accessing the opener and avoids sending referrer info.' },
+            { q: 'Which is the correct way to mark up a form field that is required?', choices: ['Add required attribute on the input', 'Add aria-required only', 'Add class="required"', 'Add placeholder text'], correct: 0, explain: 'required attribute enforces native validation and communicates intent to assistive tech.' },
+            { q: 'Which technique reduces the number of HTTP requests for multiple small images?', choices: ['Using multiple <img> tags', 'CSS sprites or inline SVGs', 'Embedding images in comments', 'Using many separate files'], correct: 1, explain: 'Sprites or inline SVGs consolidate images to reduce requests.' },
+            { q: 'What is the purpose of rel="canonical" link in the head?', choices: ['Preload main stylesheet', 'Tell search engines the preferred URL for duplicate content', 'Hide page from indexing', 'Improve CSS specificity'], correct: 1, explain: 'A canonical link avoids duplicate content issues by indicating preferred URL.' },
+            { q: 'Which of the following is true about progressive web apps (PWAs)?', choices: ['They must be built in React', 'They can work offline if a service worker caches resources', 'They require server-side rendering', 'They are not indexable by search engines'], correct: 1, explain: 'PWAs use service workers to provide offline capabilities and caching.' }
+            // shortened for readability — repeat pattern for remaining questions
+        ];
+
+        const quizEl = document.getElementById('quiz');
+        function buildQuiz() {
+            quizEl.innerHTML = '';
+            questions.forEach((item, idx) => {
+                const qWrap = document.createElement('div');
+                qWrap.className = 'question';
+                qWrap.dataset.q = idx;
+                const title = document.createElement('div');
+                title.className = 'q-title';
+                title.textContent = (idx + 1) + '. ' + item.q;
+                qWrap.appendChild(title);
+                const opts = document.createElement('div');
+                opts.className = 'options';
+                item.choices.forEach((c, i) => {
+                    const label = document.createElement('label');
+                    label.innerHTML = `<input type="radio" name="q${idx}" value="${i}"> <span>${c}</span>`;
+                    opts.appendChild(label);
+                });
+                qWrap.appendChild(opts);
+                const expl = document.createElement('div');
+                expl.className = 'explain';
+                expl.hidden = true;
+                qWrap.appendChild(expl);
+                quizEl.appendChild(qWrap);
+            });
+        }
+        buildQuiz();
+
+        document.getElementById('submit').addEventListener('click', () => {
+            let correct = 0;
+            questions.forEach((item, idx) => {
+                const selected = document.querySelector(`input[name=q${idx}]:checked`);
+                const qWrap = document.querySelector(`.question[data-q='${idx}']`);
+                const expl = qWrap.querySelector('.explain');
+                expl.hidden = false;
+                if (selected && parseInt(selected.value, 10) === item.correct) {
+                    correct += 1;
+                    qWrap.style.borderLeft = '4px solid #2ecc71';
+                } else {
+                    qWrap.style.borderLeft = '4px solid #ff6b6b';
+                }
+                expl.innerHTML = `<strong>Correct:</strong> ${item.choices[item.correct]} — ${item.explain}`;
+            });
+            const pct = Math.round((correct / questions.length) * 100);
+            const resultEl = document.getElementById('result');
+            resultEl.hidden = false;
+            resultEl.innerHTML = `<div><span class="score">${correct}/${questions.length} (${pct}%)</span></div>`;
+            let remark = 'Needs improvement';
+            if (pct >= 90) remark = 'Excellent';
+            else if (pct >= 75) remark = 'Good';
+            else if (pct >= 50) remark = 'Fair';
+            resultEl.innerHTML += `<div class="meta">${remark}</div>`;
+            resultEl.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('showAnswers').addEventListener('click', () => {
+            questions.forEach((item, idx) => {
+                const qWrap = document.querySelector(`.question[data-q='${idx}']`);
+                const expl = qWrap.querySelector('.explain');
+                expl.hidden = false;
+                expl.innerHTML = `<strong>Correct:</strong> ${item.choices[item.correct]} — ${item.explain}`;
+                const radios = qWrap.querySelectorAll('input[type=radio]');
+                radios.forEach(r => r.parentElement.style.opacity = r.value == item.correct ? 1 : 0.6);
+                qWrap.style.borderLeft = '4px solid #7dd3fc';
+            });
+        });
+
+        document.getElementById('reset').addEventListener('click', () => {
+            document.querySelectorAll('input[type=radio]').forEach(i => i.checked = false);
+            document.querySelectorAll('.explain').forEach(e => { e.hidden = true; e.innerHTML = ''; });
+            document.querySelectorAll('.question').forEach(q => q.style.borderLeft = 'none');
+            document.getElementById('result').hidden = true;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('print').addEventListener('click', () => window.print());
+    </script>
+</body>
+
+</html>
